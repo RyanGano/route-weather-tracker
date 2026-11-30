@@ -20,7 +20,9 @@ public class OpenRouteServiceRoutingService(
     IPassLocatorService passLocator,
     ILogger<OpenRouteServiceRoutingService> logger) : IRoutingService
 {
-  private const string OrsBase = "https://api.openrouteservice.org";
+  // api.openrouteservice.org was retired on 2026-11-24 (HTTP 410 Gone);
+  // ORS now lives under HeiGIT's unified API host. Same keys, same paths.
+  private const string OrsBase = "https://api.heigit.org/openrouteservice";
 
   private readonly HttpClient _http = http;
   private readonly IPassLocatorService _passLocator = passLocator;
