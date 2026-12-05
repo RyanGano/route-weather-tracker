@@ -28,6 +28,11 @@ updates:
       - "/route-weather-tracker-service.Tests"
       - "/route-weather-tracker-service.ServiceDefaults"
       - "/route-weather-tracker-service.AppHost"
+    ignore:
+      # The .NET 10 OpenAPI source generator only builds against Microsoft.OpenApi 2.x.
+      # Drop this rule when the service moves to .NET 11.
+      - dependency-name: "Microsoft.OpenApi"
+        update-types: ["version-update:semver-major"]
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5

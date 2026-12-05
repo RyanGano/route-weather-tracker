@@ -13,7 +13,9 @@
     <PackageReference Include="Azure.Identity" Version="1.21.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
     <!-- Pins the transitive Microsoft.OpenApi above GHSA-v5pm-xwqc-g5wc (patched in 2.7.5).
-         Microsoft.AspNetCore.OpenApi 10.0.10 still resolves 2.0.0 on its own. -->
+         Microsoft.AspNetCore.OpenApi 10.0.10 still resolves 2.0.0 on its own.
+         Stay on 2.x: the .NET 10 OpenAPI source generator assigns IOpenApiMediaType.Example,
+         which 3.x made read-only, so the build breaks. Move to 3.x with .NET 11. -->
     <PackageReference Include="Microsoft.OpenApi" Version="2.13.1" />
   </ItemGroup>
 
